@@ -29,7 +29,11 @@ spring.datasource.username=root
 spring.datasource.password=root
 ```
 
-## Running the App
+## Live Demo
+
+**http://3.84.243.234:8080**
+
+## Running Locally
 
 ### Backend
 
@@ -40,7 +44,7 @@ cd backend
 
 The API will be available at **http://localhost:8080**. Tables are auto-created and seed data is loaded on first run.
 
-### Frontend
+### Frontend (for development)
 
 ```bash
 cd frontend
@@ -48,7 +52,17 @@ npm install
 npm start
 ```
 
-The app will open at **http://localhost:3000**.
+The dev server will open at **http://localhost:3000**.
+
+### Production Build (single JAR)
+
+```bash
+cd backend
+./gradlew bootJar
+java -jar build/libs/grocerymate-1.0.0.jar
+```
+
+This serves both API and React frontend at **http://localhost:8080**.
 
 ## API Endpoints
 
@@ -72,4 +86,9 @@ The app will open at **http://localhost:3000**.
 - To-buy list with quantity controls and notes
 - Duplicate prevention (can't add same item twice)
 - Item count badge in navbar
+- Real-time sync across devices (auto-polling every 5 seconds)
 - Responsive design for mobile and desktop
+
+## Deployment
+
+Deployed on **AWS** (EC2 + RDS MySQL). See [DEPLOY.md](DEPLOY.md) for the full deployment guide.
